@@ -5,11 +5,11 @@ api:
   replicas: 1
   image:
     repository: ghcr.io/aicha3-08/ensah-api
-    tag: "init"
+    tag: "3fd111442a455fdb64496cb5d32976e349fdc60b"
     pullPolicy: IfNotPresent
   resources:
-    requests: { cpu: 100m, memory: 128Mi }
-    limits:   { cpu: 500m, memory: 256Mi }
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 256Mi}
 frontend:
   replicas: 1
 postgres:
