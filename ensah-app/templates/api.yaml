@@ -40,10 +40,10 @@ spec:
             capabilities: { drop: ["ALL"] }
           {{- end }}
           readinessProbe:
-            httpGet: { path: /api/health, port: 9999 }
+            httpGet: { path: /api/health, port: 8000 }
             periodSeconds: 5
           livenessProbe:
-            httpGet: { path: /api/health, port: 9999 }
+            httpGet: { path: /api/health, port: 8000 }
             initialDelaySeconds: 10
             periodSeconds: 10
           {{- if .Values.api.tmpEmptyDir }}
