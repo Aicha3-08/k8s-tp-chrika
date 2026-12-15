@@ -1,0 +1,5 @@
+Release {{ .Release.Name }} installée dans le namespace {{ .Release.Namespace }}.
+API : {{ .Values.api.replicas }} réplica(s), image {{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}
+PostgreSQL : volume de {{ .Values.postgres.storage }}
+Durcissement (security.hardened) : {{ .Values.security.hardened }}
+Test : curl -H "Host: {{ .Values.route.hostname }}" http://localhost:8888/api/visites

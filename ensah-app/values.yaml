@@ -1,0 +1,33 @@
+# Valeurs par défaut du chart ensah-app (surchargées par values-dev.yaml / values-prod.yaml)
+
+# Durcissement des conteneurs (Partie B) : false au départ, true pour passer Pod Security "restricted"
+security:
+  hardened: false
+
+api:
+  replicas: 2
+  image:
+    repository: ensah/api
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  # emptyDir monté sur /tmp (nécessaire quand readOnlyRootFilesystem=true, cf. question 2)
+  tmpEmptyDir: true
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits:   { cpu: 500m, memory: 256Mi }
+
+frontend:
+  replicas: 1
+  image: nginxinc/nginx-unprivileged:1.27
+
+postgres:
+  image: postgres:16
+  storage: 1Gi
+  db: ensah
+  user: ensah
+  password: ensah123
+
+route:
+  gatewayName: eg
+  gatewayNamespace: default
+  hostname: app.ensah.local

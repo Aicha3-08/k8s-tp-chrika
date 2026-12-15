@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app: api
+    {{- include "ensah-app.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  progressDeadlineSeconds: 120   # au-delà, le Deployment (et Argo CD) passe en Degraded
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+        {{- include "ensah-app.labels" . | nindent 8 }}
+    spec:
+      {{- include "ensah-app.podSecurity" . | nindent 6 }}
+      containers:
+        - name: api
+          image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: {{ .Release.Name }}-db-cred
+          env:
+            - name: DB_HOST
+              value: postgres
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+          {{- if .Values.security.hardened }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          {{- end }}
+          readinessProbe:
+            httpGet: { path: /api/health, port: 8000 }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/health, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          {{- if .Values.api.tmpEmptyDir }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          {{- end }}
+      {{- if .Values.api.tmpEmptyDir }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  labels:
+    app: api
+    {{- include "ensah-app.labels" . | nindent 4 }}
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 8000
+      targetPort: 8000

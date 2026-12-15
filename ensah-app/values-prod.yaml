@@ -1,0 +1,19 @@
+# values-prod.yaml : environnement de production (promotion par pull request)
+security:
+  hardened: true
+api:
+  replicas: 3
+  image:
+    repository: ensah/api
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  resources:
+    requests: { cpu: 250m, memory: 256Mi }
+    limits:   { cpu: "1",  memory: 512Mi }
+frontend:
+  replicas: 2
+postgres:
+  storage: 5Gi
+  password: Pr0d-ensah-2026
+route:
+  hostname: prod.ensah.local

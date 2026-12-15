@@ -1,0 +1,22 @@
+# argocd/app-dev.yaml : synchronisation automatique de dev depuis Git
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ensah-app-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Aicha3-08/k8s-tp-chrika.git
+    targetRevision: main
+    path: ensah-app
+    helm:
+      valueFiles: [values-dev.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]

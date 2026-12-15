@@ -1,0 +1,20 @@
+# argocd/app-prod.yaml (défi) : prod SANS synchronisation automatique
+# -> Argo CD signale OutOfSync, un humain clique sur Sync après la revue de la pull request
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ensah-app-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Aicha3-08/k8s-tp-chrika.git
+    targetRevision: main
+    path: ensah-app
+    helm:
+      valueFiles: [values-prod.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: prod
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]
