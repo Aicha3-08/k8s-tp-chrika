@@ -4,8 +4,8 @@ security:
 api:
   replicas: 3
   image:
-    repository: ensah/api
-    tag: "1.0"
+    repository: ghcr.io/aicha3-08/ensah-api
+    tag: "825bebe76d75d9ae301b2dc558ff68ca4228a4d2"
     pullPolicy: IfNotPresent
   resources:
     requests: { cpu: 250m, memory: 256Mi }
