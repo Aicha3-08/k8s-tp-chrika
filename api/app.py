@@ -11,7 +11,7 @@ def db():
 
 @app.get("/api/health")
 def health():
-    return "ok"
+    return "ok - version 2 deployee par GitOps"
 
 @app.get("/api/visites")
 def visites():
