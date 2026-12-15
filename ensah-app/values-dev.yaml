@@ -5,7 +5,7 @@ api:
   replicas: 1
   image:
     repository: ghcr.io/aicha3-08/ensah-api
-    tag: "d350287063d98c0992885a5d715175ae463d8cfd"
+    tag: "825bebe76d75d9ae301b2dc558ff68ca4228a4d2"
     pullPolicy: IfNotPresent
   resources:
     requests: {cpu: 100m, memory: 128Mi}
